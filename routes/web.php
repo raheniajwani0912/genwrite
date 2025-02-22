@@ -17,6 +17,8 @@ Route::get('admin/categories/{category}/edit',[CategoriesController::class,'edit
 
 Route::put('admin/categories/{category}', [CategoriesController::class, 'update'])->name('admin.categories.update');
 
+Route::delete('admin/categories/{category}', [CategoriesController::class, 'destroy'])->name('admin.categories.destroy');
+
 Route::get('/admin/dashboard', function () {
     return view('admin.dashboard');
 });
