@@ -9,10 +9,21 @@ use Illuminate\Http\Request;
 class CategoriesController extends Controller
 {
     public function index() {
-        $categories = Category::paginate(5);
+        $categories = Category::latest()->paginate(5);
 
         return view('admin.categories.index', compact([
             'categories'
         ]));
+    }
+    public function create(){
+        return view('admin.categories.create');
+    }
+
+    public function store(Request $request){
+        $validated = $request->validate([
+            'name' => 'required|unique:categories|min:3|max:255'
+        ]);
+        Category::create($validated);
+        return redirect('admin/categories');
     }
 }

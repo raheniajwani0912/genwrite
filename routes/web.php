@@ -8,6 +8,9 @@ Route::get('/', function () {
 });
 
 Route::get('admin/categories', [CategoriesController::class, 'index']);
+Route::get('admin/categories/create', [CategoriesController::class, 'create']);
+Route::post('admin/categories', [CategoriesController::class, 'store']);
+
 Route::get('/admin/dashboard', function () {
     return view('admin.dashboard');
 });
