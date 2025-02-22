@@ -15,7 +15,7 @@ Route::post('admin/categories', [CategoriesController::class, 'store'])->name('a
 
 Route::get('admin/categories/{category}/edit',[CategoriesController::class,'edit'])->name('admin.categories.edit');
 
-Route::put('admin/categories/{category}',[CategoriesController::class,'store'])->name('admin.categories.update');
+Route::put('admin/categories/{category}', [CategoriesController::class, 'update'])->name('admin.categories.update');
 
 Route::get('/admin/dashboard', function () {
     return view('admin.dashboard');
