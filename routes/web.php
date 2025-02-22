@@ -8,8 +8,14 @@ Route::get('/', function () {
 });
 
 Route::get('admin/categories', [CategoriesController::class, 'index'])->name('admin.categories.index');
+
 Route::get('admin/categories/create', [CategoriesController::class, 'create'])->name('admin.categories.create');
+
 Route::post('admin/categories', [CategoriesController::class, 'store'])->name('admin.categories.store');
+
+Route::get('admin/categories/{category}/edit',[CategoriesController::class,'edit'])->name('admin.categories.edit');
+
+Route::put('admin/categories/{category}',[CategoriesController::class,'store'])->name('admin.categories.update');
 
 Route::get('/admin/dashboard', function () {
     return view('admin.dashboard');
