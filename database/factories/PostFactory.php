@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,11 @@ class PostFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'title' => fake()->sentence,
+            'excerpt' => fake()->paragraph,
+            'body' => fake()->paragraphs(random_int(1,4),true),
+            'category_id' => Category::all('id')->random()->id,
+            'thumbnail' => 'thumbnails/' . random_int(1,5) . ".jpg"
         ];
     }
 }
