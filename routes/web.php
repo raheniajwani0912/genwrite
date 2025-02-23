@@ -1,10 +1,16 @@
 <?php
 
 use App\Http\Controllers\admin\CategoriesController;
+use App\Http\Controllers\admin\TagsController;
+use App\Models\Tag;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+Route::prefix('admin')->name('admin.')->group(function(){
+    Route::resource('tags',TagsController::class)->except(['show']);
 });
 
 Route::get('admin/categories', [CategoriesController::class, 'index'])->name('admin.categories.index');
