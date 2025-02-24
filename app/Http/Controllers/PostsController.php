@@ -12,7 +12,12 @@ class PostsController extends Controller
      */
     public function index()
     {
-        //
+
+        $posts = Post::with('category')->with('tags')->latest()->paginate(20);
+        return view('admin.posts.index', compact([
+            'posts'
+        ]));
+
     }
 
     /**
