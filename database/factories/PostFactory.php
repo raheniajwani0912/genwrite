@@ -19,7 +19,7 @@ class PostFactory extends Factory
     {
         return [
             'title' => fake()->sentence,
-            'excerpt' => fake()->paragraph,
+            'excerpt' => fake()->word(),
             'body' => fake()->paragraphs(random_int(1,4),true),
             'category_id' => Category::all('id')->random()->id,
             'thumbnail' => 'thumbnails/' . random_int(1,5) . ".jpg"
