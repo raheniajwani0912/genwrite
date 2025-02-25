@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Post;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 
 class PostsController extends Controller
@@ -13,7 +15,7 @@ class PostsController extends Controller
     public function index()
     {
 
-        $posts = Post::with('category')->with('tags')->latest()->paginate(20);
+        $posts = Post::with('category')->with('tags')->latest()->paginate(5);
         return view('admin.posts.index', compact([
             'posts'
         ]));
@@ -25,7 +27,12 @@ class PostsController extends Controller
      */
     public function create()
     {
-        //
+        $categories = Category::all();
+        $tags = Tag::all();
+        return view('admin.posts.create', compact([
+            'categories',
+            'tags'
+        ]));
     }
 
     /**
