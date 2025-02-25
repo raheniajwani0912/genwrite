@@ -1,8 +1,8 @@
 <?php
 
+namespace App\Http\Controllers\admin;
 use App\Http\Controllers\admin\CategoriesController;
 use App\Http\Controllers\admin\TagsController;
-use App\Http\Controllers\PostsController;
 use App\Models\Tag;
 use Illuminate\Support\Facades\Route;
 
