@@ -5,7 +5,7 @@
         @foreach ($posts as $post)
         <div class="col-md-4 col-sm-6 col-xs-12 mb50">
             <h4 class="blog-title">
-                <a href="{{route('frontend.singleBlog',$post->id)}}">
+                <a href="{{route('frontend.singleBlog',$post->slug)}}">
                     {{$post->title}}
                 </a>
             </h4>
@@ -17,7 +17,7 @@
             <p class="mt25">
                {{$post->excerpt}}
             </p>
-            <a href="{{route('frontend.singleBlog',$post->id)}}" class="button button-gray button-xs">Read More <i class="fa fa-long-arrow-right"></i></a>
+            <a href="{{route('frontend.singleBlog',$post->slug)}}" class="button button-gray button-xs">Read More <i class="fa fa-long-arrow-right"></i></a>
         </div>
         @endforeach
     </div>

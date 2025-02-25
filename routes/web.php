@@ -8,7 +8,7 @@ use App\Models\Tag;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/',[BlogsController::class,'blogs'])->name('frontend.home');
-Route::get('/blogs/{post}', [BlogsController::class, 'singleBlog'])->name('frontend.singleBlog');
+Route::get('/blogs/{slug}', [BlogsController::class, 'singleBlog'])->name('frontend.singleBlog');
 
 Route::prefix('admin')->name('admin.')->group(function(){
     Route::resource('tags',TagsController::class)->except(['show']);
