@@ -4,6 +4,7 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\admin\CategoriesController;
 use App\Http\Controllers\admin\TagsController;
 use App\Http\Controllers\BlogsController;
+use App\Http\Controllers\UsersController;
 use App\Models\Tag;
 use Illuminate\Support\Facades\Route;
 
@@ -13,7 +14,10 @@ Route::get('/blogs/{slug}', [BlogsController::class, 'show'])->name('frontend.si
 Route::prefix('admin')->name('admin.')->group(function(){
     Route::resource('tags',TagsController::class)->except(['show']);
     Route::resource('posts',PostsController::class);
+    Route::resource('users',UsersController::class);
 });
+
+
 
 Route::get('admin/categories', [CategoriesController::class, 'index'])->name('admin.categories.index');
 
