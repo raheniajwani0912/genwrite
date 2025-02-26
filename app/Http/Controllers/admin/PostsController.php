@@ -107,6 +107,7 @@ class PostsController extends Controller
      */
     public function destroy(Post $post)
     {
+        $post->tags()->detach($post->tags);
         $post->delete();
         return redirect()->route('admin.posts.index')
             ->with('success', 'Post Deleted Successfully!');
