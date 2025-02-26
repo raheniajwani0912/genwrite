@@ -19,6 +19,7 @@
                         <thead>
                         <th>Id</th>
                         <th>Name</th>
+                        <th>Email</th>
                         <th>Actions</th>
                         </thead>
                         <tbody>
@@ -26,6 +27,7 @@
                             <tr>
                                 <td>{{ $user->id }}</td>
                                 <td>{{ $user->name }}</td>
+                                <td>{{ $user->email }}</td>
                                 <td>
                                     <a href="{{ route('admin.users.edit', $user->id) }}" class="btn btn-outline-warning"><i class="fas fa-edit"></i></a>
                                     <button class="btn btn-outline-danger delete-user" data-toggle="modal" data-target="#deleteModal" data-user-id="{{ $user->id }}">
