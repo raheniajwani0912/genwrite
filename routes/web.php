@@ -4,8 +4,10 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\admin\CategoriesController;
 use App\Http\Controllers\admin\TagsController;
 use App\Http\Controllers\BlogsController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UsersController;
 use App\Models\Tag;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/',[BlogsController::class,'blogs'])->name('frontend.home');
@@ -34,3 +36,7 @@ Route::delete('admin/categories/{category}', [CategoriesController::class, 'dest
 Route::get('/admin/dashboard', function () {
     return view('admin.dashboard');
 });
+
+Auth::routes();
+
+Route::get('/home', [HomeController::class, 'index'])->name('home');
