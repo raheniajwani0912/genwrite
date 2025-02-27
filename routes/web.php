@@ -17,21 +17,22 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function(){
     Route::resource('tags',TagsController::class)->except(['show']);
     Route::resource('posts',PostsController::class);
     Route::resource('users',UsersController::class);
-    Route::get('admin/categories', [CategoriesController::class, 'index'])->name('admin.categories.index');
+    Route::get('categories', [CategoriesController::class, 'index'])->name('categories.index');
 
-    Route::get('admin/categories/create', [CategoriesController::class, 'create'])->name('admin.categories.create');
+    Route::get('categories/create', [CategoriesController::class, 'create'])->name('categories.create');
 
-    Route::post('admin/categories', [CategoriesController::class, 'store'])->name('admin.categories.store');
+    Route::post('categories', [CategoriesController::class, 'store'])->name('categories.store');
 
-    Route::get('admin/categories/{category}/edit',[CategoriesController::class,'edit'])->name('admin.categories.edit');
+    Route::get('categories/{category}/edit',[CategoriesController::class,'edit'])->name('categories.edit');
 
-    Route::put('admin/categories/{category}', [CategoriesController::class, 'update'])->name('admin.categories.update');
+    Route::put('categories/{category}', [CategoriesController::class, 'update'])->name('categories.update');
 
-    Route::delete('admin/categories/{category}', [CategoriesController::class, 'destroy'])->name('admin.categories.destroy');
+    Route::delete('categories/{category}', [CategoriesController::class, 'destroy'])->name('categories.destroy');
 
-    Route::get('/admin/dashboard', function () {
+    Route::get('dashboard', function () {
         return view('admin.dashboard');
-    });
+    })->name('dashboard');
+
 });
 Auth::routes();
 
