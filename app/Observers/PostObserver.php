@@ -12,7 +12,7 @@ class PostObserver
      */
     public function created(Post $post): void
     {
-        //
+        Category::where('id', $post->category_id)->increment('posts_count');
     }
 
     /**
