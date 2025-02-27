@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\admin;
 
+use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\CreatePostRequest;
 use App\Models\Category;
 use App\Models\Post;
@@ -9,6 +10,7 @@ use App\Models\Tag;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Log;
 
 class PostsController extends Controller
 {
@@ -50,6 +52,7 @@ class PostsController extends Controller
                 $filePath = $request->file('thumbnail')->store('thumbnails', 'public');
                 $data['thumbnail'] = $filePath;
             }
+            $data['author_id'] = Auth::id();
             $post = Post::create($data);
             $post->tags()->attach($request->tags);
 
@@ -58,6 +61,7 @@ class PostsController extends Controller
                 ->with('success', 'Post created successfully!');
         } catch(\Exception $e) {
             DB::rollBack();
+            Log::error($e);
             return redirect()->route('admin.posts.index')
                 ->with('error', 'Some internal server issue!');
         }
