@@ -38,7 +38,7 @@
                                         <a href="{{ route('admin.posts.edit', $post) }}" class="btn btn-outline-warning">
                                             <i class="fas fa-edit"></i>
                                         </a>
-                                        <button class="btn btn-outline-danger delete-post mt-3" data-toggle="modal" data-target="#deleteModal" data-post-id="{{ $post->id }}">
+                                        <button class="btn btn-outline-danger delete-post" data-toggle="modal" data-target="#deleteModal" data-post-id="{{ $post->id }}">
                                             <i class="fas fa-trash"></i>
                                         </button>
                                     </td>

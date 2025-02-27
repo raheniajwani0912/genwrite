@@ -20,7 +20,11 @@ class PostsController extends Controller
     public function index()
     {
 
-        $posts = Post::with('category')->with('tags')->latest()->paginate(5);
+        $posts = Post::with('category')
+                      ->with('tags')
+                      ->where('author_id',Auth::id())
+                      ->latest()
+                      ->paginate(5);
         return view('admin.posts.index', compact([
             'posts'
         ]));
@@ -80,6 +84,9 @@ class PostsController extends Controller
      */
     public function edit(Post $post)
     {
+        if($post->author_id !== Auth::id()){
+            abort(403);
+        }
         $categories = Category::all();
         $tags = Tag::all();
         return view('admin.posts.edit',compact([
