@@ -13,8 +13,8 @@
     <hr class="sidebar-divider my-0">
 
     <!-- Nav Item - Dashboard -->
-    <li class="nav-item active">
-        <a class="nav-link" href="index.html">
+    <li class="nav-item {{\App\Helpers\RoutingHelper:: isDashboardRoute() ? 'active' : ''}}">
+        <a class="nav-link" href="{{route('admin.dashboard')}}">
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Dashboard</span></a>
     </li>
@@ -24,40 +24,49 @@
 
     <!-- Heading -->
     <div class="sidebar-heading">
-        Interface
+        Utlities
     </div>
 
     <!-- Nav Item - Pages Collapse Menu -->
-    <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
-            aria-expanded="true" aria-controls="collapseTwo">
+    <li class="nav-item {{\App\Helpers\RoutingHelper:: isCategoryRoute() ? 'active' : ''}}">
+        <a class="nav-link {{\App\Helpers\RoutingHelper:: isCategoryRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapseCategory">
             <i class="fas fa-fw fa-cog"></i>
-            <span>Components</span>
+            <span>category</span>
         </a>
-        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+        <div id="collapseCategory" class="collapse {{\App\Helpers\RoutingHelper:: isCategoryRoute() ? 'show' : ''}}" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
-                <h6 class="collapse-header">Custom Components:</h6>
-                <a class="collapse-item" href="buttons.html">Buttons</a>
-                <a class="collapse-item" href="cards.html">Cards</a>
+                <h6 class="collapse-header">Category Operations:</h6>
+                <a class="collapse-item {{\App\Helpers\RoutingHelper::isCategoryIndex() ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">Show All</a>
+                <a class="collapse-item {{\App\Helpers\RoutingHelper::isCategoryCreate() ? 'active' : '' }}" href="{{ route('admin.categories.create') }}">Create Category</a>
             </div>
         </div>
     </li>
 
     <!-- Nav Item - Utilities Collapse Menu -->
-    <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
-            aria-expanded="true" aria-controls="collapseUtilities">
-            <i class="fas fa-fw fa-wrench"></i>
-            <span>Utilities</span>
+    <li class="nav-item {{\App\Helpers\RoutingHelper:: isPostRoute() ? 'active' : ''}}">
+        <a class="nav-link {{\App\Helpers\RoutingHelper:: isPostRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapsePosts">
+            <i class="fas fa-fw fa-cog"></i>
+            <span>posts</span>
         </a>
-        <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
-            data-parent="#accordionSidebar">
+        <div id="collapsePosts" class="collapse {{\App\Helpers\RoutingHelper:: isPostRoute() ? 'show' : ''}}" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
-                <h6 class="collapse-header">Custom Utilities:</h6>
-                <a class="collapse-item" href="utilities-color.html">Colors</a>
-                <a class="collapse-item" href="utilities-border.html">Borders</a>
-                <a class="collapse-item" href="utilities-animation.html">Animations</a>
-                <a class="collapse-item" href="utilities-other.html">Other</a>
+                <h6 class="collapse-header">Post Operations:</h6>
+                <a class="collapse-item {{\App\Helpers\RoutingHelper::isPostIndex() ? 'active' : '' }}" href="{{ route('admin.posts.index') }}">Show All</a>
+                <a class="collapse-item {{\App\Helpers\RoutingHelper::isPostCreate() ? 'active' : '' }}" href="{{ route('admin.posts.create') }}">Create Post</a>
+            </div>
+        </div>
+    </li>
+
+    <li class="nav-item {{\App\Helpers\RoutingHelper:: isTagRoute() ? 'active' : ''}}">
+        <a class="nav-link {{\App\Helpers\RoutingHelper:: isTagRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapseTag">
+            <i class="fas fa-fw fa-cog"></i>
+            <span>tags</span>
+        </a>
+        <div id="collapseTag" class="collapse {{\App\Helpers\RoutingHelper:: isTagRoute() ? 'show' : ''}}" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <h6 class="collapse-header">Post Operations:</h6>
+                <a class="collapse-item {{\App\Helpers\RoutingHelper::isTagIndex() ? 'active' : '' }}" href="{{ route('admin.tags.index') }}">Show All</a>
+                <a class="collapse-item {{\App\Helpers\RoutingHelper::isTagCreate() ? 'active' : '' }}" href="{{ route('admin.tags.create') }}">Create Tags</a>
             </div>
         </div>
     </li>
