@@ -85,7 +85,18 @@ class BlogsController extends Controller
             'categories',
             'tags'
         ]));
+    }
 
+    public function showByTag(Request $request,$name){
+        $tag = Tag::where('name',$name)->firstOrFail();
+        $categories = Category::all();
+        $tags = Tag::all();
+        $posts = $tag->posts()->with('author')->latest()->simplePaginate(5);
 
+        return view('frontend.tags', compact([
+            'posts',
+            'categories',
+            'tags'
+        ]));
     }
 }
