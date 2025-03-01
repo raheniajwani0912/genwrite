@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -34,4 +35,10 @@ class User extends Authenticatable
         $url = "https://ui-avatars.com/api/?name={$this->name}&rounded=true&bold=true";
         return $this->prfoile_pic ? "storage/{$this->profile_pic}" : $url;
     }
+
+    public function setNameAttribute($value) {
+        $this->attributes['name'] = $value;
+        $this->attributes['slug'] = Str::slug($value);
+    }
+
 }

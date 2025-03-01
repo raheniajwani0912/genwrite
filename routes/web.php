@@ -13,6 +13,7 @@ Auth::routes();
 Route::get('/',[BlogsController::class,'blogs'])->name('frontend.home');
 Route::get('/blogs/{slug}', [BlogsController::class, 'show'])->name('frontend.singleBlog');
 Route::get('/blogs/categories/{category}', [BlogsController::class, 'showByCategory'])->name('frontend.showByCategory');
+Route::get('/blogs/users/{user}', [BlogsController::class, 'showByUser'])->name('frontend.showByUser');
 
 Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function(){
     Route::resource('tags',TagsController::class)->except(['show']);

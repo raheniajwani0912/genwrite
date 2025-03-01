@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\Tag;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 
@@ -69,5 +70,22 @@ class BlogsController extends Controller
             'categories',
             'tags'
         ]));
+    }
+
+    public function showByUser(Request $request,$slug){
+        $user = User::where('slug',$slug)->firstOrFail();
+        $users = User::all();
+        $categories = Category::all();
+        $tags = Tag::all();
+        $posts = Post::where('author_id',$user->id)->with('author')->latest()->simplePaginate(5);
+
+        return view('frontend.users', compact([
+            'user',
+            'posts',
+            'categories',
+            'tags'
+        ]));
+
+
     }
 }
