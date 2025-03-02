@@ -52,6 +52,8 @@ class RegisterController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'bio' => ['required', 'string', 'max:5000'],
+            'profile_pic' => ['required', 'image', 'mimes:jpg,jpeg,png', 'max:2048']
         ]);
     }
 
@@ -63,10 +65,13 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
+        $profilePicPath = $data['profile_pic']->store('profile_pics', 'public');
         return User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
+            'bio' => $data['bio'],
+            'profile_pic' => $profilePicPath
         ]);
     }
 }
