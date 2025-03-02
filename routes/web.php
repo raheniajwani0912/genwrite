@@ -5,6 +5,7 @@ use App\Http\Controllers\admin\CategoriesController;
 use App\Http\Controllers\admin\TagsController;
 use App\Http\Controllers\BlogsController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfilesController;
 use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +21,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function(){
     Route::resource('tags',TagsController::class)->except(['show']);
     Route::resource('posts',PostsController::class);
     Route::resource('users',UsersController::class);
+    Route::resource('profile',ProfilesController::class);
     Route::get('categories', [CategoriesController::class, 'index'])->name('categories.index');
 
     Route::get('categories/create', [CategoriesController::class, 'create'])->name('categories.create');
