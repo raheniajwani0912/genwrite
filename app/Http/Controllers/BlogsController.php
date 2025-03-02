@@ -96,7 +96,8 @@ class BlogsController extends Controller
         return view('frontend.tags', compact([
             'posts',
             'categories',
-            'tags'
+            'tags',
+            'tag'
         ]));
     }
 }

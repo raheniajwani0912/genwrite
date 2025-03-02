@@ -3,7 +3,7 @@
 @section('main-content')
     <div class="row">
         <div class="col-md-12">
-            {{-- <h2>All Posts of Tags: <strong>{{ $tag->name }}</strong></h2> --}}
+            <h2>All Posts of Tags: <strong>{{ $tag->name }}</strong></h2>
         </div>
     </div>
     <div class="row">
