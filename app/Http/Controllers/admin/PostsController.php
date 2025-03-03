@@ -97,6 +97,19 @@ class PostsController extends Controller
 
     }
 
+    public function uploadImage(Request $request){
+        if($request->hasFile('image')){
+            $file = $request->file('image');
+            $path = $file->store('blog_images','public');
+
+            return response()->json([
+                'success'=>true,
+                'url'=>asset('storage/'.$path)
+            ]);
+        }
+        return response()->json(['success'=>false],400);
+    }
+
     /**
      * Show the form for creating a new resource.
      */
