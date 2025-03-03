@@ -40,5 +40,15 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function(){
 
 });
 
+Route::middleware(['auth'])->group(function(){
+    Route::get('/subscriptions',[SubscriptionsController::class,'showPlan'])->name('subscriptions.index');
+
+    Route::get('/subscriptions/{planId}/checkout',[SubscriptionsController::class,'createCheckoutSession'])->name('subscriptions.checkout');
+
+    Route::get('/subscriptions/success/{planId}',[SubscriptionsController::class,'success'])->name('subscription.success');
+
+    Route::get('/subscriptions/cancel',[SubscriptionsController::class,'cancel'])->name('subscription.cancel');
+});
+
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
