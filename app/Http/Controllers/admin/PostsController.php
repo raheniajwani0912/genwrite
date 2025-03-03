@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Mail\NewBlogNotification;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\CreatePostRequest;
@@ -9,6 +10,7 @@ use App\Models\Category;
 use App\Models\Post;
 use App\Models\Tag;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Controller;
 use GuzzleHttp\Client;
@@ -140,6 +142,10 @@ class PostsController extends Controller
             $post->tags()->attach($request->tags);
 
             DB::commit();
+
+            Mail::to('ajwaniraheni@gmail.com')
+                 ->send(new NewBlogNotification($post));
+                 
             return redirect()->route('admin.posts.index')
                 ->with('success', 'Post created successfully!');
         } catch(\Exception $e) {
