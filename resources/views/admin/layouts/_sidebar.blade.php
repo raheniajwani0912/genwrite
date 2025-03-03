@@ -43,6 +43,7 @@
     </li>
 
     <!-- Nav Item - Utilities Collapse Menu -->
+    @can('viewAny',\App\Models\Post::class);
     <li class="nav-item {{\App\Helpers\RoutingHelper:: isPostRoute() ? 'active' : ''}}">
         <a class="nav-link {{\App\Helpers\RoutingHelper:: isPostRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapsePosts">
             <i class="fas fa-fw fa-cog"></i>
@@ -56,6 +57,7 @@
             </div>
         </div>
     </li>
+    @endcan
 
     <li class="nav-item {{\App\Helpers\RoutingHelper:: isTagRoute() ? 'active' : ''}}">
         <a class="nav-link {{\App\Helpers\RoutingHelper:: isTagRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapseTag">

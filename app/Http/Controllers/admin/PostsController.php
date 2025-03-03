@@ -85,9 +85,10 @@ class PostsController extends Controller
     }
     public function index()
     {
+        $this->authorize('viewAny',Post::class);
         $posts = Post::with('category')
                       ->with('tags')
-                      ->where('author_id',Auth::id())
+                    //   ->where('author_id',Auth::id())
                       ->latest()
                       ->paginate(5);
         return view('admin.posts.index', compact([
