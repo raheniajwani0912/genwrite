@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\CreatePostRequest;
 use App\Models\Category;
@@ -43,7 +44,12 @@ class PostsController extends Controller
         return $prompt;
     }
 
-    public function generateAI(Request $request){
+    public function generateAI(Request $request,$token){
+        // Log::info($token);
+        $user=User::where('user_token',$token)->firstOrFail();
+        if(!$user->canGenerateArticle()){
+            return response()->json(['content'=>'You have reached your AI Article Generation limit','status' => 401]);
+        }
         $title = $request->title;
         $except = $request->except;
 
@@ -61,21 +67,24 @@ class PostsController extends Controller
             ]]
         ];
 
-        $response = $client->post($url,['json' => $payload,['headers'=>['Content-Type' => 'applocation/json']]]);
+        $response = $client->post($url,['json' => $payload,['headers'=>['Content-Type' => 'application/json']]]);
 
         Log::info("Status Code: " . $response->getStatusCode());
-
         if($response->getStatusCode() === 200){
             $responseData = json_decode($response->getBody(),true);
             Log::info($responseData['candidates'][0]['content']['parts'][0]['text']);
+
+            $user->activeSubscription()?->decrement('articles_remaining');
+            $user->increment('articles_generated');
+
+            return response()->json(['content'=>$responseData['candidates'][0]['content']['parts'][0]['text'], 'status'=>200]);
         }
 
-        return response()->json(['content'=>$responseData['candidates'][0]['content']['parts'][0]['text'], 'status'=>200]);
+        return response()->json(['content'=>'some issue with your','status'=>403]);
 
     }
     public function index()
     {
-
         $posts = Post::with('category')
                       ->with('tags')
                       ->where('author_id',Auth::id())
