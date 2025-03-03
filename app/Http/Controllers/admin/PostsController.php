@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Jobs\DispatchPostNotificationJob;
 use App\Mail\NewBlogNotification;
+use App\Models\Subscriber;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\CreatePostRequest;
@@ -143,9 +145,8 @@ class PostsController extends Controller
 
             DB::commit();
 
-            Mail::to('ajwaniraheni@gmail.com')
-                 ->send(new NewBlogNotification($post));
-                 
+            DispatchPostNotificationJob::dispatch($post->id);
+
             return redirect()->route('admin.posts.index')
                 ->with('success', 'Post created successfully!');
         } catch(\Exception $e) {
