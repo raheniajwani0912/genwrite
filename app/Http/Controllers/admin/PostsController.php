@@ -92,7 +92,7 @@ class PostsController extends Controller
         $this->authorize('viewAny',Post::class);
         $posts = Post::with('category')
                       ->with('tags')
-                    //   ->where('author_id',Auth::id())
+                    //   ->where('author_id',auth()->id())
                       ->latest()
                       ->paginate(5);
         return view('admin.posts.index', compact([
@@ -170,7 +170,7 @@ class PostsController extends Controller
      */
     public function edit(Post $post)
     {
-        if($post->author_id !== Auth::id()){
+        if($post->author_id !== auth()->id()){
             abort(403);
         }
         $categories = Category::all();

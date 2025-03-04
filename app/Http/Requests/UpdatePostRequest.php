@@ -12,7 +12,7 @@ class UpdatePostRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return Auth::id() === $this->post->author_id;
+        return auth()->id() === $this->post->author_id;
     }
 
     /**

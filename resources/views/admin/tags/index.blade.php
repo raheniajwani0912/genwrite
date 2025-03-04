@@ -28,11 +28,9 @@
                                 <td>{{ $tag->id }}</td>
                                 <td>{{ $tag->name }}</td>
                                 <td>
-                                    @can('update', $post)
-                                        <a href="{{ route('admin.posts.edit', $post) }}" class="btn btn-outline-warning">
+                                        <a href="{{ route('admin.tags.edit', $tag) }}" class="btn btn-outline-warning">
                                             <i class="fas fa-edit"></i>
                                         </a>
-                                    @endcan
                                 </td>
                             </tr>
                         @endforeach
