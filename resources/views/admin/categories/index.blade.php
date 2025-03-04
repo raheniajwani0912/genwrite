@@ -28,10 +28,14 @@
                                 <td>{{ $category->id }}</td>
                                 <td>{{ $category->name }}</td>
                                 <td>
-                                    <a href="{{route('admin.categories.edit',$category->id)}}" class="btn btn-outline-warning"><i class="fas fa-edit"></i></a>
-                                    <button class="btn btn-outline-danger delete-category" data-toggle="modal" data-target="#deleteModal" data-category-id="{{ $category->id }}">
+                                    @can('update',$category)
+                                        <a href="{{route('admin.categories.edit',$category->id)}}" class="btn btn-outline-warning"><i class="fas fa-edit"></i></a>
+                                    @endcan
+                                    @can('delete',$category)
+                                        <button class="btn btn-outline-danger delete-category" data-toggle="modal" data-target="#deleteModal" data-category-id="{{ $category->id }}">
                                         <i class="fas fa-trash"></i>
                                     </button>
+                                    @endcan
                                 </td>
                             </tr>
                         @endforeach

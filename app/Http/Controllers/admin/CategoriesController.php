@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 class CategoriesController extends Controller
 {
     public function index() {
+        $this->authorize('viewAny',Category::class);
         $categories = Category::latest()->paginate(5);
 
         return view('admin.categories.index', compact([
@@ -34,6 +35,7 @@ class CategoriesController extends Controller
         ]));
     }
     public function update(Request $request,Category $category){
+        $this->authorize('update', $category); 
         $validated = $request->validate([
            'name' => 'required|min:3|max:255|unique:categories,name,'.$category->id
         ]);

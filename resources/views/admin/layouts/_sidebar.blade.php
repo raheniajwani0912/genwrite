@@ -28,20 +28,21 @@
     </div>
 
     <!-- Nav Item - Pages Collapse Menu -->
-    <li class="nav-item {{\App\Helpers\RoutingHelper:: isCategoryRoute() ? 'active' : ''}}">
-        <a class="nav-link {{\App\Helpers\RoutingHelper:: isCategoryRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapseCategory">
-            <i class="fas fa-fw fa-cog"></i>
-            <span>category</span>
-        </a>
-        <div id="collapseCategory" class="collapse {{\App\Helpers\RoutingHelper:: isCategoryRoute() ? 'show' : ''}}" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-            <div class="bg-white py-2 collapse-inner rounded">
-                <h6 class="collapse-header">Category Operations:</h6>
-                <a class="collapse-item {{\App\Helpers\RoutingHelper::isCategoryIndex() ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">Show All</a>
-                <a class="collapse-item {{\App\Helpers\RoutingHelper::isCategoryCreate() ? 'active' : '' }}" href="{{ route('admin.categories.create') }}">Create Category</a>
+    @can('viewAny',\App\Models\Category::class)
+        <li class="nav-item {{\App\Helpers\RoutingHelper:: isCategoryRoute() ? 'active' : ''}}">
+            <a class="nav-link {{\App\Helpers\RoutingHelper:: isCategoryRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapseCategory">
+                <i class="fas fa-fw fa-cog"></i>
+                <span>category</span>
+            </a>
+            <div id="collapseCategory" class="collapse {{\App\Helpers\RoutingHelper:: isCategoryRoute() ? 'show' : ''}}" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Category Operations:</h6>
+                    <a class="collapse-item {{\App\Helpers\RoutingHelper::isCategoryIndex() ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">Show All</a>
+                    <a class="collapse-item {{\App\Helpers\RoutingHelper::isCategoryCreate() ? 'active' : '' }}" href="{{ route('admin.categories.create') }}">Create Category</a>
+                </div>
             </div>
-        </div>
-    </li>
-
+        </li>
+    @endcan
     <!-- Nav Item - Utilities Collapse Menu -->
     @can('viewAny',\App\Models\Post::class);
     <li class="nav-item {{\App\Helpers\RoutingHelper:: isPostRoute() ? 'active' : ''}}">

@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Http\Controllers\admin\PostsController;
+use App\Models\Category;
 use App\Models\Post;
+use App\Policies\CategoryPolicy;
 use App\Policies\PostPolicy;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -25,5 +27,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Post::observe(PostsController::class);
         Gate::policy(Post::class,PostPolicy::class);
+        Gate::policy(Category::class,CategoryPolicy::class);
     }
 }
