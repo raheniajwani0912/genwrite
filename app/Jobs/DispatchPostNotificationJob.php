@@ -36,8 +36,8 @@ class DispatchPostNotificationJob implements ShouldQueue
             return;
         }
 
-        Subscriber::chunk(1000,function($subscibers) use($post){
-            foreach($subscibers as $subscriber){
+        Subscriber::chunk(1000,function($subscribers) use($post){
+            foreach($subscribers as $subscriber){
                 SendNewPostNotificationJob::dispatch($post,$subscriber->email);
             }
         });
