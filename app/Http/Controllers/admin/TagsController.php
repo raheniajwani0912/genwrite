@@ -61,6 +61,7 @@ class TagsController extends Controller
      */
     public function destroy(Tag $tag)
     {
+        $tag->posts()->detach($tag->post_id);
         $tag->delete();
         return redirect()->route('admin.tags.index')
             ->with('success', 'Tag Deleted Successfully!');

@@ -60,6 +60,7 @@
     </li>
     @endcan
 
+    @can('viewAny',\App\Models\Tag::class)
     <li class="nav-item {{\App\Helpers\RoutingHelper:: isTagRoute() ? 'active' : ''}}">
         <a class="nav-link {{\App\Helpers\RoutingHelper:: isTagRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapseTag">
             <i class="fas fa-fw fa-cog"></i>
@@ -74,6 +75,7 @@
         </div>
     </li>
 
+    @endcan
     <!-- Divider -->
     <hr class="sidebar-divider">
 
