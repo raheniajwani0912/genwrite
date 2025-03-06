@@ -8,7 +8,7 @@
         <!-- Comment Form -->
         <div class="comment-form mb-5 p-4 rounded">
             <h5 class="text-light mb-3">Leave a Comment</h5>
-            <form action="{{ route('subscribers.store') }}" method="POST">
+            <form action="{{ route('comments.store') }}" method="POST">
                 @csrf
                 <div class="form-group">
                     <input
@@ -21,7 +21,7 @@
                 </div>
                 <div class="form-group">
                     <textarea
-                        name="comment"
+                        name="body"
                         class="form-control bg-secondary text-light border-0 rounded"
                         rows="4"
                         placeholder="Write your comment here..."

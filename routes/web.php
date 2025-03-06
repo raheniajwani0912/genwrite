@@ -4,6 +4,7 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\admin\CategoriesController;
 use App\Http\Controllers\admin\TagsController;
 use App\Http\Controllers\BlogsController;
+use App\Http\Controllers\CommentsController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfilesController;
 use App\Http\Controllers\SubscriberController;
@@ -56,3 +57,4 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 Route::resource('subscribers', SubscriberController::class)->only(['store']);
 
+Route::resource('comments', CommentsController::class)->only(['store']);
