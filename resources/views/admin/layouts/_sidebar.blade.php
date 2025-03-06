@@ -44,7 +44,7 @@
         </li>
     @endcan
     <!-- Nav Item - Utilities Collapse Menu -->
-    @can('viewAny',\App\Models\Post::class);
+    @can('viewAny',\App\Models\Post::class)
     <li class="nav-item {{\App\Helpers\RoutingHelper:: isPostRoute() ? 'active' : ''}}">
         <a class="nav-link {{\App\Helpers\RoutingHelper:: isPostRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapsePosts">
             <i class="fas fa-fw fa-cog"></i>
