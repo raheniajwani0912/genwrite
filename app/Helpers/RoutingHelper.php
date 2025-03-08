@@ -54,4 +54,12 @@ class RoutingHelper
     public static function isTagEdit() {
         return Route::is(['admin.tags.edit']);
     }
+
+    public static function isManagementRoute() {
+        return self::isManagementIndex();
+    }
+
+    public static function isManagementIndex() {
+        return Route::is(['admin.management.index']);
+    }
 }

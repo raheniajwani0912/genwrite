@@ -6,6 +6,7 @@ use App\Http\Controllers\admin\TagsController;
 use App\Http\Controllers\BlogsController;
 use App\Http\Controllers\CommentsController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ManagementsController;
 use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\ProfilesController;
 use App\Http\Controllers\SubscriberController;
@@ -40,6 +41,13 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function(){
     Route::get( 'dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get( 'notifications', [CommentsController::class, 'index'])->name('notifications');
+
+    Route::get( 'management', [ManagementsController::class, 'index'])->name('management.index');
+
+    Route::post('management/{user}', [ManagementsController::class, 'store'])->name('management.store');
+
+    Route::post('management/{user}/remove-admin', [ManagementsController::class, 'destroy'])
+    ->name('management.destroy');
 
 });
 

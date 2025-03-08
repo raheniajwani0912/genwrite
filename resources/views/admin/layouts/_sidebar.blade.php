@@ -24,6 +24,30 @@
 
     <!-- Heading -->
     <div class="sidebar-heading">
+        Management
+    </div>
+
+     <!-- Nav Item - Pages Collapse Menu -->
+    @can('viewAny',\App\Models\Management::class)
+     <li class="nav-item {{\App\Helpers\RoutingHelper:: isManagementRoute() ? 'active' : ''}}">
+         <a class="nav-link {{\App\Helpers\RoutingHelper:: isManagementRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapseManagement">
+             <i class="fas fa-fw fa-cogs"></i>
+             <span>Role Management</span>
+         </a>
+         <div id="collapseManagement" class="collapse {{\App\Helpers\RoutingHelper:: isManagementRoute() ? 'show' : ''}}" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+             <div class="bg-white py-2 collapse-inner rounded">
+                 <h6 class="collapse-header">Management Operations:</h6>
+                 <a class="collapse-item {{\App\Helpers\RoutingHelper::isManagementIndex() ? 'active' : '' }}" href="{{ route('admin.management.index') }}">Manage Admin Authority</a>
+             </div>
+         </div>
+     </li>
+    @endcan
+
+    <!-- Divider -->
+    <hr class="sidebar-divider">
+
+    <!-- Heading -->
+    <div class="sidebar-heading">
         Utlities
     </div>
 
