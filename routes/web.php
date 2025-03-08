@@ -39,6 +39,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function(){
 
     Route::get( 'dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    Route::get( 'notifications', [CommentsController::class, 'index'])->name('notifications');
+
 });
 
 Route::middleware(['auth'])->group(function(){
@@ -56,4 +58,4 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 Route::resource('subscribers', SubscriberController::class)->only(['store']);
 
-Route::resource('comments', CommentsController::class)->only(['store']);
+Route::resource('comments', CommentsController::class)->only(['store','index']);

@@ -72,7 +72,7 @@
                         Spending Alert: We've noticed unusually high spending for your account.
                     </div>
                 </a>
-                <a class="dropdown-item text-center small text-gray-500" href="#">Show All Alerts</a>
+                <a class="dropdown-item text-center small text-gray-500" href="{{route('admin.notifications')}}">Show All Alerts</a>
             </div>
         </li>
         <div class="topbar-divider d-none d-sm-block"></div>

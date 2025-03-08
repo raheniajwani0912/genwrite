@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CommentRequest;
 use App\Models\Comment;
+use App\Models\Post;
 use Illuminate\Http\Request;
 
 class CommentsController extends Controller
@@ -13,7 +14,12 @@ class CommentsController extends Controller
      */
     public function index()
     {
-        //
+        $posts = Post::latest()->paginate(10);
+        $comments = Comment::latest()->paginate(10);
+        return view('admin.notifications.index', compact([
+            'posts',
+            'comments'
+        ]));
     }
 
     /**

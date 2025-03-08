@@ -27,9 +27,7 @@
                                     <tr>
                                         <td>{{ $post->id }}</td>
                                         <td>
-                                            <img src="{{env('APP_URL')}}/storage/{{ $post->thumbnail }}"
-                                                 alt="{{ $post->title }}" class="img-fluid" width="100">
-                                            <br>{{ $post->title }}
+                                            <img src="{{env('APP_URL')}}/storage/{{ $post->thumbnail }}" class="img-fluid" width="100">
                                         </td>
                                         <td>{{ $comment->name }}</td>
                                         <td>{{ $comment->body }}</td>
