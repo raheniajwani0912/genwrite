@@ -22,6 +22,7 @@ class CommentRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'post_id' => 'required|exists:posts,id',
             'name'=> 'required|string',
             'body'=>  'required|string'
         ];

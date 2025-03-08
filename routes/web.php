@@ -6,6 +6,7 @@ use App\Http\Controllers\admin\TagsController;
 use App\Http\Controllers\BlogsController;
 use App\Http\Controllers\CommentsController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\ProfilesController;
 use App\Http\Controllers\SubscriberController;
 use App\Http\Controllers\UsersController;

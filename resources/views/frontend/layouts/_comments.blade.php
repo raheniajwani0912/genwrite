@@ -10,6 +10,7 @@
             <h5 class="text-light mb-3">Leave a Comment</h5>
             <form action="{{ route('comments.store') }}" method="POST">
                 @csrf
+                <input type="hidden" name="post_id" value="{{ $post->id }}">
                 <div class="form-group">
                     <input
                         type="text"

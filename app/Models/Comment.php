@@ -9,5 +9,9 @@ class Comment extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name','body'];
+    protected $fillable = ['post_id','name','body'];
+
+    public function posts(){
+        return $this->belongsTo(Post::class);
+    }
 }

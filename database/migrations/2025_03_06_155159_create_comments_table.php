@@ -13,9 +13,14 @@ return new class extends Migration
     {
         Schema::create('comments', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('post_id' );
             $table->string('name');
             $table->longText('body');
             $table->timestamps();
+
+            $table->foreign('post_id')
+                  ->references('id')
+                  ->on('posts');
         });
     }
 
