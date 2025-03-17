@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Category;
+use App\Models\Comment;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -22,6 +23,7 @@ class PostFactory extends Factory
             'excerpt' => fake()->word(),
             'body' => fake()->paragraphs(random_int(1,4),true),
             'category_id' => Category::all('id')->random()->id,
+            'comment_id' => Comment::all('id')->random()->id,
             'thumbnail' => 'thumbnails/' . random_int(1,5) . ".jpg"
         ];
     }

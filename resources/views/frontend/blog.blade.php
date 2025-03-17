@@ -37,5 +37,35 @@
         </p>
     </div>
 
+    <div class="blog-post-comment-container">
+        <h5><i class="fa fa-comments-o mb25"></i> 20 Comments</h5>
+            @foreach($post->comments as $comment)
+            <div class="blog-post-comment-container">
+                <div class="blog-post-comment">
+                    <img src="{{ asset($post->author->user_profile) }}" class="img-circle" alt="image">
+                    <span class="blog-post-comment-name">{{$comment->name}}</span> Jan. 20 2016, 10:00 PM
+                    <a href="#" class="pull-right text-gray"><i class="fa fa-comment"></i> Reply</a>
+                    <p>
+                        {{$comment->body}}
+                    </p>
+                </div>
+            </div>
+            @endforeach
+            <button class="button button-default button-sm center-block button-block mt25 mb25">Load More Comments</button>
+    </div>
+
+    <div class="blog-post-leave-comment">
+        <h5><i class="fa fa-comment mt25 mb25"></i> Leave Comment</h5>
+
+        <form action="{{ route('comments.store') }}" method="POST">
+            @csrf
+            <input type="hidden" name="post_id" value="{{ $post->id }}">
+            <input type="text" name="name" class="blog-leave-comment-input" placeholder="name" required>
+            <textarea name="body" class="blog-leave-comment-textarea"></textarea>
+            <button class="button button-pasific button-sm center-block mb25">Leave Comment</button>
+        </form>
+
+    </div>
+
 @endsection
 

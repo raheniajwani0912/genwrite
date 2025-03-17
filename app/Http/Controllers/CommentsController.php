@@ -15,11 +15,7 @@ class CommentsController extends Controller
     public function index()
     {
         $posts = Post::latest()->paginate(10);
-        $comments = Comment::latest()->paginate(10);
-        return view('admin.notifications.index', compact([
-            'posts',
-            'comments'
-        ]));
+        return view('frontend.blog', compact('posts'));
     }
 
     /**
@@ -43,10 +39,13 @@ class CommentsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Comment $comment)
+    public function show($id)
     {
-        //
+        $post = Post::with( 'comments')->findOrFail($id);
+        return view('frontend.blog.show', compact('post'));
     }
+
+
 
     /**
      * Show the form for editing the specified resource.

@@ -58,4 +58,4 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 Route::resource('subscribers', SubscriberController::class)->only(['store']);
 
-Route::resource('comments', CommentsController::class)->only(['store','index']);
+Route::resource('comments', CommentsController::class);
