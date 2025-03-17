@@ -6,17 +6,9 @@
             <a href="#">{{ $post->title }}</a>
         </h2>
         <div class="blog-three-attrib">
-            <div><i class="fa fa-calendar"></i>Dec 15 2015</div> |
-            <div><i class="fa fa-pencil"></i><a href="#">Harry Boo</a></div> |
-            <div><i class="fa fa-comment-o"></i><a href="#">90 Comments</a></div> |
-            <div><a href="#"><i class="fa fa-thumbs-o-up"></i></a>150 Likes</div> |
-            <div>
-                Share:  <a href="#"><i class="fa fa-facebook-official"></i></a>
-                <a href="#"><i class="fa fa-twitter"></i></a>
-                <a href="#"><i class="fa fa-linkedin"></i></a>
-                <a href="#"><i class="fa fa-google-plus"></i></a>
-                <a href="#"><i class="fa fa-pinterest"></i></a>
-            </div>
+            <div><i class="fa fa-calendar"></i>{{$post->created_at->diffForHumans()}}</div> |
+            <div><i class="fa fa-pencil"></i><a href="#">{{$post->author->name}}</a></div> |
+            <div><i class="fa fa-comment-o"></i><a href="#">{{$post->comments->count()}}</a></div>
         </div>
 
         <img src="{{ asset($post->thumbnail_path) }}" alt="Blog Image" class="img-responsive">
@@ -38,20 +30,20 @@
     </div>
 
     <div class="blog-post-comment-container">
-        <h5><i class="fa fa-comments-o mb25"></i> 20 Comments</h5>
+        <h5><i class="fa fa-comments-o mb25"></i> {{$post->comments->count()}} Comments</h5>
             @foreach($post->comments as $comment)
             <div class="blog-post-comment-container">
                 <div class="blog-post-comment">
                     <img src="{{ asset($post->author->user_profile) }}" class="img-circle" alt="image">
-                    <span class="blog-post-comment-name">{{$comment->name}}</span> Jan. 20 2016, 10:00 PM
-                    <a href="#" class="pull-right text-gray"><i class="fa fa-comment"></i> Reply</a>
+                    <span class="blog-post-comment-name">{{$comment->name}}</span> {{$comment->created_at->diffForHumans()}}
+                    <button class="button button-default text-dark button-sm pull-right text-gray"><i class="fa fa-comment"></i> Reply</button>
                     <p>
                         {{$comment->body}}
                     </p>
                 </div>
             </div>
             @endforeach
-            <button class="button button-default button-sm center-block button-block mt25 mb25">Load More Comments</button>
+            <button class="button button-default button-sm center-block button-block mt25 mb25 text-dark">Load More Comments</button>
     </div>
 
     <div class="blog-post-leave-comment">

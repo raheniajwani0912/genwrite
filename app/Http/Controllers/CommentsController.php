@@ -41,7 +41,7 @@ class CommentsController extends Controller
      */
     public function show($id)
     {
-        $post = Post::with( 'comments')->findOrFail($id);
+        $post = Post::with('author', 'tags', 'comments')->findOrFail($id);
         return view('frontend.blog.show', compact('post'));
     }
 
