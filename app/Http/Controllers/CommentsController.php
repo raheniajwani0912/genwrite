@@ -91,4 +91,16 @@ class CommentsController extends Controller
         ));
     }
 
+    public function approve(Comment $comment){
+        $comment->update(['is_approved' => 1]);
+        $comment->save();
+        return redirect()->back()->with('success', 'Comment approved successfully');
+    }
+
+    public function disapprove(Comment $comment){
+        $comment->update(['is_approved' => 0]);
+        $comment->save();
+        return redirect()->route('admin.notifications')->with('success', 'Comment disapproved successfully.');
+    }
+
 }

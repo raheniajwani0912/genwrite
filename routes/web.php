@@ -21,6 +21,8 @@ Route::get('/blogs/categories/{category}', [BlogsController::class, 'showByCateg
 Route::get('/blogs/users/{user}', [BlogsController::class, 'showByUser'])->name('frontend.showByUser');
 Route::get('/blogs/tags/{tag}', [BlogsController::class, 'showByTag'])->name('frontend.showByTag');
 Route::post('/comments/reply/{comment}', [CommentsController::class, 'reply'])->name('comments.reply');
+Route::post('/comments/{comment}/approve', [CommentsController::class, 'approve'])->name('comments.approve');
+Route::post('/comments/{comment}', [CommentsController::class, 'disapprove'])->name('comments.disapprove');
 
 Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function(){
     Route::resource('tags',TagsController::class)->except(['show']);

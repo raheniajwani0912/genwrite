@@ -16,7 +16,6 @@
                         <thead>
                             <th>Post ID</th>
                             <th>Post Image</th>
-                            <th>Post Name</th>
                             <th>Commentator Name</th>
                             <th>Comment Body</th>
                             <th>Actions</th>
@@ -30,16 +29,26 @@
                                         <td>
                                             <img src="{{env('APP_URL')}}/storage/{{ $post->thumbnail }}" class="img-fluid" width="100">
                                         </td>
-                                        <td>{{ $post->name }}</td>
                                         <td>{{ $comment->name }}</td>
                                         <td>{{ $comment->body }}</td>
                                         <td>
-                                                <button href="" class="btn btn-outline-warning">
-                                                    <i class="fas fa-edit"></i>
+                                            <form action="{{route('comments.approve',$comment->id)}}
+                                            " method="POST">
+                                                @csrf
+                                                <button type="submit" class="btn btn-outline-success approveComment" {{ $comment->is_approved ? 'disabled' : ''}}>
+                                                    <i class="fas fa-user-shield"></i> {{ $comment->is_approved ? 'Approved' : 'Approve' }}
                                                 </button>
-                                            <button class="btn btn-outline-danger delete-post" data-toggle="modal" data-target="#deleteModal" data-post-id="{{ $post->id }}">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
+                                            </form>
+
+                                            <form action="{{route('comments.disapprove',$comment->id)}}
+                                            " method="POST">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-outline-danger mr-3">
+                                                    <i class="fas fa-user-shield"></i> Dissapprove comment
+                                                </button>
+                                            </form>
+
                                         </td>
                                     </tr>
                                 @endforeach
@@ -54,3 +63,7 @@
         </div>
     </div>
 @endsection
+
+<script>
+
+</script>

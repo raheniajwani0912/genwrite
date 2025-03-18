@@ -9,7 +9,7 @@ class Comment extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['post_id','reply_id','name','body'];
+    protected $fillable = ['post_id','is_approved','reply_id','name','body'];
 
     public function posts(){
         return $this->belongsTo(Post::class);
