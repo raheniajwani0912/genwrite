@@ -74,8 +74,6 @@
         </div>
     </div>
 </div>
-
-@include('frontend.layouts._comments')
 @include('frontend.layouts._newsletter')
 @include('frontend.layouts._footer')
 

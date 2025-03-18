@@ -20,6 +20,7 @@ Route::get('/blogs/{slug}', [BlogsController::class, 'show'])->name('frontend.si
 Route::get('/blogs/categories/{category}', [BlogsController::class, 'showByCategory'])->name('frontend.showByCategory');
 Route::get('/blogs/users/{user}', [BlogsController::class, 'showByUser'])->name('frontend.showByUser');
 Route::get('/blogs/tags/{tag}', [BlogsController::class, 'showByTag'])->name('frontend.showByTag');
+Route::post('/comments/reply/{comment}', [CommentsController::class, 'reply'])->name('comments.reply');
 
 Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function(){
     Route::resource('tags',TagsController::class)->except(['show']);
@@ -40,7 +41,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function(){
 
     Route::get( 'dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get( 'notifications', [CommentsController::class, 'index'])->name('notifications');
+    Route::get( 'notifications', [CommentsController::class, 'notifications'])->name('notifications');
 
     Route::get( 'management', [ManagementsController::class, 'index'])->name('management.index');
 
@@ -66,4 +67,4 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 Route::resource('subscribers', SubscriberController::class)->only(['store']);
 
-Route::resource('comments', CommentsController::class)->only(['store','index']);
+Route::resource('comments', CommentsController::class);

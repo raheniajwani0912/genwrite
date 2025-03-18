@@ -15,11 +15,7 @@ class CommentsController extends Controller
     public function index()
     {
         $posts = Post::latest()->paginate(10);
-        $comments = Comment::latest()->paginate(10);
-        return view('admin.notifications.index', compact([
-            'posts',
-            'comments'
-        ]));
+        return view('frontend.blog', compact('posts'));
     }
 
     /**
@@ -43,9 +39,11 @@ class CommentsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Comment $comment)
+    public function show($id)
     {
-        //
+        $post = Post::with('author', 'tags', 'comments')->findOrFail($id);
+        return view('frontend.blog.show', compact('post'));
+
     }
 
     /**
@@ -71,4 +69,26 @@ class CommentsController extends Controller
     {
         //
     }
+
+    public function reply(Request $request, Comment $comment)
+    {
+        $reply = new Comment();
+        $reply->name = auth()->user()->name;
+        $reply->body = $request->body;
+        $reply->post_id = $request->post_id;
+        $reply->reply_id = $request->reply_id;
+        $reply->save();
+
+        return redirect()->back()->with('success', 'Reply submitted successfully.');
+    }
+
+    public function notifications(Request $request){
+        $posts = Post::latest()->paginate(10);
+        $comments = Comment::all();
+        return view('admin.notifications.index', compact(
+            'posts',
+            'comments'
+        ));
+    }
+
 }

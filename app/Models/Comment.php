@@ -9,9 +9,13 @@ class Comment extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['post_id','name','body'];
+    protected $fillable = ['post_id','reply_id','name','body'];
 
     public function posts(){
         return $this->belongsTo(Post::class);
+    }
+
+    public function replies(){
+        return $this->hasMany(Comment::class,'reply_id');
     }
 }
