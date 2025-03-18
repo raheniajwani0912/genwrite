@@ -23,7 +23,6 @@ class PostFactory extends Factory
             'excerpt' => fake()->word(),
             'body' => fake()->paragraphs(random_int(1,4),true),
             'category_id' => Category::all('id')->random()->id,
-            'comment_id' => Comment::all('id')->random()->id,
             'thumbnail' => 'thumbnails/' . random_int(1,5) . ".jpg"
         ];
     }

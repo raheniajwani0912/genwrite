@@ -31,18 +31,29 @@
 
     <div class="blog-post-comment-container">
         <h5><i class="fa fa-comments-o mb25"></i> {{$post->comments->count()}} Comments</h5>
-            @foreach($post->comments as $comment)
+        @foreach($post->comments as $comment)
             <div class="blog-post-comment-container">
                 <div class="blog-post-comment">
                     <img src="{{ asset($post->author->user_profile) }}" class="img-circle" alt="image">
                     <span class="blog-post-comment-name">{{$comment->name}}</span> {{$comment->created_at->diffForHumans()}}
-                    <button class="button button-default text-dark button-sm pull-right text-gray"><i class="fa fa-comment"></i> Reply</button>
-                    <p>
-                        {{$comment->body}}
-                    </p>
-                </div>
+                    <button class="button button-default text-dark button-sm pull-right text-gray replyButton"><i class="fa fa-comment"></i> Reply</button>
+                    <p>{{$comment->body}}</p>
+
+                    <!-- Reply Form (Initially Hidden) -->
+                    <div class="replyForm" style="display: none;">
+                        <form method="POST" action="{{ route('comments.reply', ['comment' => $comment->id]) }}">
+                            @csrf
+                            <input type="hidden" name="post_id" value="{{ $comment->post_id }}">
+                            <input type="hidden" name="reply_id" value="{{ $comment->id }}">
+                            <input type="hidden" name="comment_id" value="{{ $comment->id }}">
+                            <textarea name="body" class="form-control" placeholder="Your Reply" required></textarea>
+                            <button type="submit" class="mt25 button button-pasific button-sm center-block mb25">Submit Reply</button>
+                        </form>
+                    </div>
+                    </div>
             </div>
-            @endforeach
+        @endforeach
+
             <button class="button button-default button-sm center-block button-block mt25 mb25 text-dark">Load More Comments</button>
     </div>
 
@@ -61,3 +72,19 @@
 
 @endsection
 
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const replyButtons = document.querySelectorAll('.replyButton');
+        replyButtons.forEach(function (replyButton) {
+            replyButton.addEventListener('click', function (e) {
+                e.preventDefault();
+                const replyForm = replyButton.parentNode.querySelector('.replyForm');
+                if (replyForm.style.display === 'none' || replyForm.style.display === '') {
+                    replyForm.style.display = 'block';
+                } else {
+                    replyForm.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>

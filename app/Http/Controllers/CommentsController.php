@@ -43,6 +43,7 @@ class CommentsController extends Controller
     {
         $post = Post::with('author', 'tags', 'comments')->findOrFail($id);
         return view('frontend.blog.show', compact('post'));
+
     }
 
 
@@ -70,4 +71,17 @@ class CommentsController extends Controller
     {
         //
     }
+
+    public function reply(Request $request, Comment $comment)
+    {
+        $reply = new Comment();
+        $reply->name = auth()->user()->name;
+        $reply->body = $request->body;
+        $reply->post_id = $request->post_id;
+        $reply->reply_id = $request->reply_id;
+        $reply->save();
+
+        return redirect()->back()->with('success', 'Reply submitted successfully.');
+    }
+
 }
