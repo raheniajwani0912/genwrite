@@ -40,7 +40,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function(){
 
     Route::get( 'dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get( 'notifications', [CommentsController::class, 'index'])->name('notifications');
+    Route::get( 'notifications', [CommentsController::class, 'notifications'])->name('notifications');
 
 });
 

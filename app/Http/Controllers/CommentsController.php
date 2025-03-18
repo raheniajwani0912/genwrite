@@ -46,8 +46,6 @@ class CommentsController extends Controller
 
     }
 
-
-
     /**
      * Show the form for editing the specified resource.
      */
@@ -82,6 +80,15 @@ class CommentsController extends Controller
         $reply->save();
 
         return redirect()->back()->with('success', 'Reply submitted successfully.');
+    }
+
+    public function notifications(Request $request){
+        $posts = Post::latest()->paginate(10);
+        $comments = Comment::all();
+        return view('admin.notifications.index', compact(
+            'posts',
+            'comments'
+        ));
     }
 
 }

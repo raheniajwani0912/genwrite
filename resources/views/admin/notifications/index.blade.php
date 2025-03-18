@@ -15,6 +15,7 @@
                     <table class="table table-bordered table-striped table-responsive">
                         <thead>
                             <th>Post ID</th>
+                            <th>Post Image</th>
                             <th>Post Name</th>
                             <th>Commentator Name</th>
                             <th>Comment Body</th>
@@ -29,18 +30,17 @@
                                         <td>
                                             <img src="{{env('APP_URL')}}/storage/{{ $post->thumbnail }}" class="img-fluid" width="100">
                                         </td>
+                                        <td>{{ $post->name }}</td>
                                         <td>{{ $comment->name }}</td>
                                         <td>{{ $comment->body }}</td>
-                                        {{-- <td>
-                                            @can('update', $post)
-                                                <a href="{{ route('admin.posts.edit', $post) }}" class="btn btn-outline-warning">
+                                        <td>
+                                                <button href="" class="btn btn-outline-warning">
                                                     <i class="fas fa-edit"></i>
-                                                </a>
-                                            @endcan
+                                                </button>
                                             <button class="btn btn-outline-danger delete-post" data-toggle="modal" data-target="#deleteModal" data-post-id="{{ $post->id }}">
                                                 <i class="fas fa-trash"></i>
                                             </button>
-                                        </td> --}}
+                                        </td>
                                     </tr>
                                 @endforeach
                             @endforeach
