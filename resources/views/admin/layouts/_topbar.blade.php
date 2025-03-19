@@ -53,7 +53,8 @@
                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <i class="fas fa-bell fa-fw"></i>
                 <!-- Counter - Alerts -->
-                <span class="badge badge-danger badge-counter">3+</span>
+
+                <span class="badge badge-danger badge-counter">{{ $comments->count()}}</span>
             </a>
             <!-- Dropdown - Alerts -->
             <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
@@ -68,11 +69,10 @@
                         </div>
                     </div>
                     <div>
-                        <div class="small text-gray-500">December 2, 2019</div>
-                        Spending Alert: We've noticed unusually high spending for your account.
+                        Recent Notification for approval of comments!!!
                     </div>
                 </a>
-                <a class="dropdown-item text-center small text-gray-500" href="{{route('admin.notifications')}}">Show All Alerts</a>
+                <a class="dropdown-item text-center small text-gray-500" href="{{route('admin.notifications')}}">Show All Comments</a>
             </div>
         </li>
         <div class="topbar-divider d-none d-sm-block"></div>
