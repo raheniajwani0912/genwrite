@@ -102,5 +102,4 @@ class CommentsController extends Controller
         $comment->save();
         return redirect()->route('admin.notifications')->with('success', 'Comment disapproved successfully.');
     }
-
 }

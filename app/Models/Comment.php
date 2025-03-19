@@ -18,4 +18,9 @@ class Comment extends Model
     public function replies(){
         return $this->hasMany(Comment::class,'reply_id');
     }
+
+    public function getCommentorProfileAttribute(){
+        $url = "https://ui-avatars.com/api/?name={$this->name}&rounded=true&bold=true";
+        return $this->prfoile_pic ? "storage/{$this->profile_pic}" : $url;
+    }
 }

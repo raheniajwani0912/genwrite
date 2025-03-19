@@ -16,7 +16,7 @@
                     <a href="{{ route('frontend.singleBlog', $post->slug) }}">{{ $post->title }}</a>
                 </h4>
                 <div class="blog-three-attrib">
-                    <span class="icon-calendar"></span>Dec 15 2019 |
+                    <span class="icon-calendar"></span> {{$post->created_at->diffForHumans()}} |
                     <span class=" icon-pencil"></span><a href="#">{{ $post->author->name }}</a>
                 </div>
                 <img src="{{ asset($post->thumbnail_path) }}" class="img-responsive" alt="image blog">
