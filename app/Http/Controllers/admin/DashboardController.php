@@ -18,10 +18,16 @@ class DashboardController extends Controller
         $categoryCount = Category::count();
         $tagCount = Tag::count();
 
+        $categories = Category::withCount('posts')->get();
+        $labels = $categories->pluck('name')->toArray();
+        $data = $categories->pluck('posts_count')->toArray();
+
         return view('admin.dashboard', compact([
             'postsCount',
             'categoryCount',
-            'tagCount'
+            'tagCount',
+            'labels',
+            'data'
         ]));
     }
 }
