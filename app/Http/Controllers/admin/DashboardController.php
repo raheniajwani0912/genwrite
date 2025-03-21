@@ -21,12 +21,18 @@ class DashboardController extends Controller
         $commentCount = Comment::count();
         $comments = Comment::all();
 
+        $categories = Category::withCount('posts')->get();
+        $labels = $categories->pluck('name')->toArray();
+        $data = $categories->pluck('posts_count')->toArray();
+
         return view('admin.dashboard', compact([
             'postsCount',
             'categoryCount',
             'tagCount',
             'commentCount',
-            'comments'
+            'comments',
+            'labels',
+            'data'
         ]));
     }
 }

@@ -26,7 +26,6 @@ class SubscriptionsController extends Controller
 
     public function createCheckoutSession($planId){
         $plan  = Plan::findOrFail($planId);
-
         Stripe::setApiKey(config('services.stripe.secret'));
 
         $session = Session::create([
@@ -39,7 +38,6 @@ class SubscriptionsController extends Controller
             'success_url'=>route('subscription.success',['planId'=>$planId]) . '?session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => route('subscription.cancel'),
             ]);
-
             return redirect($session->url);
     }
 

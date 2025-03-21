@@ -2,19 +2,22 @@
 Chart.defaults.global.defaultFontFamily = 'Nunito', '-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
 Chart.defaults.global.defaultFontColor = '#858796';
 
+var backgroundColors = ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b'];
+var hoverBackgroundColors = ['#2e59d9', '#17a673', '#2c9faf', '#f4b619', '#d92f2f'];
+
 // Pie Chart Example
 var ctx = document.getElementById("myPieChart");
 var myPieChart = new Chart(ctx, {
-  type: 'doughnut',
-  data: {
-    labels: ["Direct", "Referral", "Social"],
-    datasets: [{
-      data: [55, 30, 15],
-      backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc'],
-      hoverBackgroundColor: ['#2e59d9', '#17a673', '#2c9faf'],
-      hoverBorderColor: "rgba(234, 236, 244, 1)",
-    }],
-  },
+    type: 'doughnut',
+    data: {
+        labels: categoryLabels,
+        datasets: [{
+            data: categoryData,
+            backgroundColor: backgroundColors.slice(0, categoryLabels.length),
+            hoverBackgroundColor: hoverBackgroundColors.slice(0, categoryLabels.length),
+            hoverBorderColor: "rgba(234, 236, 244, 1)",
+        }],
+    },
   options: {
     maintainAspectRatio: false,
     tooltips: {
@@ -30,6 +33,13 @@ var myPieChart = new Chart(ctx, {
     legend: {
       display: false
     },
-    cutoutPercentage: 80,
+    cutoutPercentage: 65,
   },
 });
+
+var legendContainer = document.getElementById('chartLegend');
+legendContainer.innerHTML = categoryLabels.map((label, index) => `
+    <span class="mr-2">
+        <i class="fas fa-circle" style="color: ${backgroundColors[index]};"></i> ${label}
+    </span>
+`).join('');

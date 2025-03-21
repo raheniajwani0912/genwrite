@@ -30,7 +30,7 @@ class SubscriberController extends Controller
     public function store(SubscriberRequest $request)
     {
         Subscriber::create($request->validated());
-        return redirect()->route('/')
+        return redirect()->route('subscriptions.index')
                          ->with('success','Mail has been send to this email!!');
     }
 
