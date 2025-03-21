@@ -2,14 +2,21 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Jobs\DispatchPostNotificationJob;
+use App\Mail\NewBlogNotification;
+use App\Models\Subscriber;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\CreatePostRequest;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\Tag;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Controller;
+use GuzzleHttp\Client;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class PostsController extends Controller
@@ -17,18 +24,94 @@ class PostsController extends Controller
     /**
      * Display a listing of the resource.
      */
+
+    private function generatePrompt($title,$excerpt){
+        $prompt = <<<PROMPT
+        You are a professional content writer and I want you to generate an HTML blog article with the following specifications:
+
+        Title: $title
+        Excerpt: $excerpt
+
+        Instructions:
+        * Write the article in a conversational and engaging tone.
+        * Do not include excerpt and title in the article that you write.
+        * Use appropriate HTML tags for structure such as as <p>, <h2>, <h3>, <ul>, <li>, <code>, <blockquote> and so on.
+        * Include atleast 4 headings to break the contents, and they all should be wrapped in h3 tag.
+        * Ensure the HTML code is valid and well formatted.
+        * Do not include any CSS styling.
+        * Do not include any JavaScript
+        * Focus on providing information closely related to the given title and excerpt.
+        * If applicable, include the summary or conclusion at the end of article, whose title should be wrapped in h4 tag.
+
+        PROMPT;
+
+        return $prompt;
+    }
+
+    public function generateAI(Request $request,$token){
+        // Log::info($token);
+        $user=User::where('user_token',$token)->firstOrFail();
+        if(!$user->canGenerateArticle()){
+            return response()->json(['content'=>'You have reached your AI Article Generation limit','status' => 401]);
+        }
+        $title = $request->title;
+        $except = $request->except;
+
+        $prompt = $this->generatePrompt($title,$except);
+
+        $client = new Client();
+        $apiKey = env('GEMINI_API_KEY');
+        $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={$apiKey}";
+
+        $payload = [
+            'contents'=>[[
+                'parts' =>[[
+                    'text'=>$prompt
+                ]]
+            ]]
+        ];
+
+        $response = $client->post($url,['json' => $payload,['headers'=>['Content-Type' => 'application/json']]]);
+
+        Log::info("Status Code: " . $response->getStatusCode());
+        if($response->getStatusCode() === 200){
+            $responseData = json_decode($response->getBody(),true);
+            Log::info($responseData['candidates'][0]['content']['parts'][0]['text']);
+
+            $user->activeSubscription()?->decrement('articles_remaining');
+            $user->increment('articles_generated');
+
+            return response()->json(['content'=>$responseData['candidates'][0]['content']['parts'][0]['text'], 'status'=>200]);
+        }
+
+        return response()->json(['content'=>'some issue with your','status'=>403]);
+
+    }
     public function index()
     {
-
+        $this->authorize('viewAny',Post::class);
         $posts = Post::with('category')
                       ->with('tags')
-                      ->where('author_id',Auth::id())
+                    //   ->where('author_id',auth()->id())
                       ->latest()
                       ->paginate(5);
         return view('admin.posts.index', compact([
             'posts'
         ]));
 
+    }
+
+    public function uploadImage(Request $request){
+        if($request->hasFile('image')){
+            $file = $request->file('image');
+            $path = $file->store('blog_images','public');
+
+            return response()->json([
+                'success'=>true,
+                'url'=>asset('storage/'.$path)
+            ]);
+        }
+        return response()->json(['success'=>false],400);
     }
 
     /**
@@ -61,6 +144,9 @@ class PostsController extends Controller
             $post->tags()->attach($request->tags);
 
             DB::commit();
+
+            DispatchPostNotificationJob::dispatch($post->id);
+
             return redirect()->route('admin.posts.index')
                 ->with('success', 'Post created successfully!');
         } catch(\Exception $e) {
@@ -84,7 +170,7 @@ class PostsController extends Controller
      */
     public function edit(Post $post)
     {
-        if($post->author_id !== Auth::id()){
+        if($post->author_id !== auth()->id()){
             abort(403);
         }
         $categories = Category::all();

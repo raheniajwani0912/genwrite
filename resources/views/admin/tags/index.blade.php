@@ -28,10 +28,16 @@
                                 <td>{{ $tag->id }}</td>
                                 <td>{{ $tag->name }}</td>
                                 <td>
-                                    <a href="{{ route('admin.tags.edit', $tag->id) }}" class="btn btn-outline-warning"><i class="fas fa-edit"></i></a>
-                                    <button class="btn btn-outline-danger delete-tag" data-toggle="modal" data-target="#deleteModal" data-tag-id="{{ $tag->id }}">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
+                                        @can('update',$tag)
+                                            <a href="{{ route('admin.tags.edit', $tag) }}" class="btn btn-outline-warning">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                        @endcan
+                                        @can('delete',$tag)
+                                            <button class="btn btn-outline-danger delete-tag" data-toggle="modal" data-target="#deleteModal" data-tag-id="{{ $tag->id }}">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        @endcan
                                 </td>
                             </tr>
                         @endforeach

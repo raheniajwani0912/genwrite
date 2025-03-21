@@ -14,7 +14,7 @@ class PostSeeder extends Seeder
      */
     public function run(): void
     {
-        Post::factory(100)
+        Post::factory(10)
              ->create()
              ->each(function($post){
                 $post->tags()->attach(

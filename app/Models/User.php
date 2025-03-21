@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -20,7 +21,8 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
-        'password'
+        'password',
+        'user_token'
     ];
 
     protected function casts(): array
@@ -29,4 +31,30 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function getUserProfileAttribute(){
+        $url = "https://ui-avatars.com/api/?name={$this->name}&rounded=true&bold=true";
+        return $this->prfoile_pic ? "storage/{$this->profile_pic}" : $url;
+    }
+
+    public function setNameAttribute($value) {
+        $this->attributes['name'] = $value;
+        $this->attributes['slug'] = Str::slug($value);
+    }
+
+    public function subscriptions(){
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function activeSubscription(){
+        return $this->subscriptions()->where('status','active')->first();
+    }
+
+    public function canGenerateArticle(){
+        if(!$this->activeSubscription()){
+            return $this->articles_generated < 3;
+        }
+        return $this->activeSubscription()->articles_remaining > 0;
+    }
+
 }

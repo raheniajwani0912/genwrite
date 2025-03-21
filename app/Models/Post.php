@@ -34,4 +34,12 @@ class Post extends Model
     public function author(){
         return $this->belongsTo(User::class);
     }
+
+    public function getUrlAttribute(){
+        return asset("blogs/{$this->slug}");
+    }
+
+    public function comments(){
+        return $this->hasMany(Comment::class);
+    }
 }
