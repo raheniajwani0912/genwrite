@@ -31,7 +31,7 @@
     @can('viewAny',\App\Models\Management::class)
      <li class="nav-item {{\App\Helpers\RoutingHelper:: isManagementRoute() ? 'active' : ''}}">
          <a class="nav-link {{\App\Helpers\RoutingHelper:: isManagementRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapseManagement">
-             <i class="fas fa-fw fa-cogs"></i>
+             <i class="fas fa-user-tie"></i>
              <span>Role Management</span>
          </a>
          <div id="collapseManagement" class="collapse {{\App\Helpers\RoutingHelper:: isManagementRoute() ? 'show' : ''}}" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
@@ -55,7 +55,7 @@
     @can('viewAny',\App\Models\Category::class)
         <li class="nav-item {{\App\Helpers\RoutingHelper:: isCategoryRoute() ? 'active' : ''}}">
             <a class="nav-link {{\App\Helpers\RoutingHelper:: isCategoryRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapseCategory">
-                <i class="fas fa-fw fa-cog"></i>
+                <i class="fas fa-fw fa-list"></i>
                 <span>category</span>
             </a>
             <div id="collapseCategory" class="collapse {{\App\Helpers\RoutingHelper:: isCategoryRoute() ? 'show' : ''}}" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
@@ -71,7 +71,7 @@
     @can('viewAny',\App\Models\Post::class)
     <li class="nav-item {{\App\Helpers\RoutingHelper:: isPostRoute() ? 'active' : ''}}">
         <a class="nav-link {{\App\Helpers\RoutingHelper:: isPostRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapsePosts">
-            <i class="fas fa-fw fa-cog"></i>
+            <i class="fas fa-fw fa-address-card"></i>
             <span>posts</span>
         </a>
         <div id="collapsePosts" class="collapse {{\App\Helpers\RoutingHelper:: isPostRoute() ? 'show' : ''}}" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
@@ -87,7 +87,7 @@
     @can('viewAny',\App\Models\Tag::class)
     <li class="nav-item {{\App\Helpers\RoutingHelper:: isTagRoute() ? 'active' : ''}}">
         <a class="nav-link {{\App\Helpers\RoutingHelper:: isTagRoute() ? '' : 'collapsed'}}" href="#" data-toggle="collapse" data-target="#collapseTag">
-            <i class="fas fa-fw fa-cog"></i>
+            <i class="fas fa-fw fa-tags"></i>
             <span>tags</span>
         </a>
         <div id="collapseTag" class="collapse {{\App\Helpers\RoutingHelper:: isTagRoute() ? 'show' : ''}}" aria-labelledby="headingTwo" data-parent="#accordionSidebar">

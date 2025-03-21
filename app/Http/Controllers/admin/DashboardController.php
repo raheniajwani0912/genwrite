@@ -4,6 +4,7 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\Comment;
 use App\Models\Post;
 use App\Models\Tag;
 use Illuminate\Http\Request;
@@ -17,6 +18,8 @@ class DashboardController extends Controller
         $postsCount = Post::count();
         $categoryCount = Category::count();
         $tagCount = Tag::count();
+        $commentCount = Comment::count();
+        $comments = Comment::all();
 
         $categories = Category::withCount('posts')->get();
         $labels = $categories->pluck('name')->toArray();
@@ -26,6 +29,8 @@ class DashboardController extends Controller
             'postsCount',
             'categoryCount',
             'tagCount',
+            'commentCount',
+            'comments',
             'labels',
             'data'
         ]));

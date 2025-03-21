@@ -19,7 +19,7 @@
                                 <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $postsCount }}</div>
                         </div>
                         <div class="col-auto">
-                            <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                            <i class="fas fa-address-card fa-2x text-gray-300"></i>
                         </div>
                     </div>
                 </div>
@@ -37,7 +37,7 @@
                             <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $categoryCount }}</div>
                         </div>
                         <div class="col-auto">
-                            <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                            <i class="fas fa-list fa-2x text-gray-300"></i>
                         </div>
                     </div>
                 </div>
@@ -55,7 +55,7 @@
                             <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $tagCount }}</div>
                         </div>
                         <div class="col-auto">
-                            <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                            <i class="fas fa-tags fa-2x text-gray-300"></i>
                         </div>
                     </div>
                 </div>
@@ -70,7 +70,7 @@
                         <div class="col mr-2">
                             <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
                                 Total Comments</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">18</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $commentCount}}</div>
                         </div>
                         <div class="col-auto">
                             <i class="fas fa-comments fa-2x text-gray-300"></i>
