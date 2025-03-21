@@ -5,9 +5,7 @@
 @section('main-content')
     <!-- Page Heading -->
     <div class="d-sm-flex align-items-center justify-content-between mb-4">
-        <h1 class="h3 mb-0 text-gray-800">Tags</h1>
-        <a href="{{ route('admin.tags.create') }}" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i
-                class="fas fa-cog fa-sm text-white-50"></i> Create Tag</a>
+        <h1 class="h3 mb-0 text-gray-800">Role Management</h1>
     </div>
 
     @include('admin.layouts._alerts')
@@ -33,7 +31,7 @@
                                     @can('update',$user)
                                     <form action="{{ route('admin.management.store', $user->id) }}" method="POST" class="d-inline">
                                         @csrf
-                                        <button type="submit" class="btn btn-outline-success">
+                                        <button type="submit" class="btn btn-outline-success"{{$user->role == 'admin' ? 'disabled' : ''}}>
                                             <i class="fas fa-user-shield"></i> Make Admin
                                         </button>
                                     </form>
@@ -42,7 +40,7 @@
                                     @can('delete',$user)
                                     <form action="{{route('admin.management.destroy',$user->id)}}" method="POST" class="d-inline">
                                         @csrf
-                                        <button type="submit" class="btn btn-outline-danger">
+                                        <button type="submit" class="btn btn-outline-danger" {{$user->role == 'author' ? 'disabled' : ''}}>
                                             <i class="fas fa-user-slash"></i> Remove Admin
                                         </button>
                                     </form>

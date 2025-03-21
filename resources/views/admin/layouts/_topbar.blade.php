@@ -54,7 +54,7 @@
                 <i class="fas fa-bell fa-fw"></i>
                 <!-- Counter - Alerts -->
 
-                <span class="badge badge-danger badge-counter">{{ $comments->count()}}</span>
+                {{-- <span class="badge badge-danger badge-counter">{{ $comments->count()}}</span> --}}
             </a>
             <!-- Dropdown - Alerts -->
             <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in"
