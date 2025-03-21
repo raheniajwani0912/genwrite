@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -61,5 +62,33 @@ class LoginController extends Controller
         $this->incrementLoginAttempts($request);
 
         return $this->sendFailedLoginResponse($request);
+    }
+
+    public function logout(Request $request)
+    {
+
+        $user = auth()->user();
+        session()->put('backup_user_info', [
+            'name' => $user->name,
+            'email' => $user->email,
+            'id' => $user->id,
+        ]);
+
+        $this->guard()->logout();
+
+        $user->update(['user_token' => null]);
+
+        $request->session()->invalidate();
+
+        $request->session()->regenerateToken();
+        session()->forget('backup_user_info');
+
+        if ($response = $this->loggedOut($request)) {
+            return $response;
+        }
+
+        return $request->wantsJson()
+            ? new JsonResponse([], 204)
+            : redirect('/');
     }
 }
