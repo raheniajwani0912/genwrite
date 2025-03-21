@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CommentRequest;
 use App\Models\Comment;
 use App\Models\Post;
+use GuzzleHttp\Client;
 use Illuminate\Http\Request;
+use Log;
 
 class CommentsController extends Controller
 {
@@ -31,6 +33,11 @@ class CommentsController extends Controller
      */
     public function store(CommentRequest $request)
     {
+        $commentText = $request->input('body');
+        $isAbusive = $this->checkCommentsWithAI($commentText);
+        if ($isAbusive === 'true') {
+            return redirect()->back()->with('error', 'Your comment contains inappropriate content.');
+        }
         Comment::create($request->validated());
         return redirect()->route('frontend.home')
                          ->with('success','Approval request has been sent');
@@ -68,6 +75,58 @@ class CommentsController extends Controller
     public function destroy(Comment $comment)
     {
         //
+    }
+
+    private function generatePromptForComment($comment) {
+        return <<<PROMPT
+    Analyze the following text and determine whether it contains abusive, offensive, or inappropriate language.
+    Return only "true" if the text contains abusive language and "false" otherwise.
+    Do not return any additional text, explanation, or JSON formatting.
+
+    Text: "$comment"
+
+    Response format:
+    true
+    OR
+    false
+    PROMPT;
+    }
+
+    private function checkCommentsWithAI($comment) {
+        $apiKey = env('GEMINI_API_KEY');
+        $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={$apiKey}";
+
+        $prompt = $this->generatePromptForComment($comment);
+        $client = new Client();
+
+        $payload = [
+            'contents' => [
+                [
+                    'parts' => [[
+                        'text' => $prompt
+                    ]]
+                ]
+            ]
+        ];
+
+        try {
+            $response = $client->post($url, [
+                'json' => $payload,
+                'headers' => ['Content-Type' => 'application/json']
+            ]);
+
+            if ($response->getStatusCode() === 200) {
+                $responseData = json_decode($response->getBody(), true);
+
+                $aiResponseText = strtolower(trim($responseData['candidates'][0]['content']['parts'][0]['text'] ?? ''));
+                return $aiResponseText;
+            }
+        } catch (\Exception $e) {
+            Log::error("Exception from AI: " . $e->getMessage());
+            return false;
+        }
+
+        return false;
     }
 
     public function reply(Request $request, Comment $comment)
