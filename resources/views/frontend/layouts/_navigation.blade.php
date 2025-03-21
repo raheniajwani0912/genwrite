@@ -21,7 +21,9 @@
                     <li>
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf
-                            <button class="btn btn-outline-secondary">Logout</button>
+                            <div style="display: flex; justify-content: center;">
+                                <button class="btn btn-outline-secondary btn-sm navbar-btn">Logout</button>
+                            </div>
                         </form>
                     </li>
                 @else
