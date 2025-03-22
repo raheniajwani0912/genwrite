@@ -13,7 +13,7 @@
                 <div class="card-body">
                     <form action="{{ route('admin.categories.update', $category)}}" method="POST" class="form">
                         @csrf
-                        @method('PUT');
+                        @method('PUT')
                         <div class="mb-3">
                             <label for="name" class="form-label">Name</label>
                             <input type="text"
@@ -28,7 +28,7 @@
                             @enderror
                         </div>
                         <div class="input-group">
-                            <button type="submit" class="btn btn-outline-warning">Create</button>
+                            <button type="submit" class="btn btn-outline-warning">Update</button>
                         </div>
                     </form>
                 </div>
