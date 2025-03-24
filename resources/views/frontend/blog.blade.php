@@ -11,24 +11,21 @@
             <div><i class="fa fa-comment-o"></i><a href="#">{{$post->comments->count()}}</a></div>
         </div>
 
-        <img src="{{ asset($post->thumbnail_path) }}" alt="Blog Image" class="img-responsive">
-        {!! $post->body !!}
-        <div class="blog-post-read-tag mt50">
-            <i class="fa fa-tags"></i> Tags:
-            @foreach($post->tags as $tag)
-                <a href="#"> {{$tag->name}}</a>,
-            @endforeach
+
+        <div class="flex flex-col md:flex-row items-start gap-6 p-6 border border-gray-300 rounded-lg shadow-lg bg-white max-w-2xl mx-auto">
+            <div class="md:w-1/3">
+                <img src="{{ asset($post->thumbnail_path) }}" alt="Blog Image" class="rounded-lg shadow-md w-full h-auto object-cover">
+            </div>
         </div>
-
+        <div class="mt-9 p-4 bg-gray-100 rounded-lg shadow-md max-w-2xl mx-auto">
+            <p class="text-xl font-bold text-gray-900 mb-2 flex items-center">
+                <i class="fa fa-tags mr-2"></i> Tags:
+                @foreach($post->tags as $tag)
+                    <span> {{ $tag->name }}</span>
+                @endforeach
+            </p>
+        </div>
     </div>
-    <div class="blog-post-author mb50 pt30 bt-solid-1">
-        <img src="{{ asset($post->author->user_profile) }}" class="img-circle" alt="image">
-        <span class="blog-post-author-name">{{$post->author->name}}</span> <a href="https://twitter.com/booisme"><i class="fa fa-twitter"></i></a>
-        <p>
-            Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.
-        </p>
-    </div>
-
     {{-- <div class="blog-post-comment-container">
         <h5><i class="fa fa-comments-o mb25"></i> {{$post->comments->count()}} Comments</h5>
         @foreach($post->comments as $comment)
