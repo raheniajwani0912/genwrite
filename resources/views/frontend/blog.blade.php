@@ -62,7 +62,7 @@
     <div class="blog-post-comment-container">
         <h5><i class="fa fa-comments-o mb25"></i> {{ $post->comments->count() }} Comments</h5>
 
-        @foreach($post->comments as $comment)
+        @foreach($post->comments->sortByDesc('created_at') as $comment)
             <div class="blog-post-comment">
                 <img src="{{ asset($comment->commentor_profile) }}" class="img-circle" alt="image">
                 <span class="blog-post-comment-name">{{ $comment->name }}</span> {{ $comment->created_at->diffForHumans() }}
