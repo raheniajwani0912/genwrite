@@ -11,7 +11,7 @@
                     <h4 class="card-title fw-bold">{{ ucfirst($plan->name) }}</h4>
                     <h5 class="text-primary mb-3">${{ number_format($plan->price) }} / {{ ucfirst($plan->interval) }}</h5>
                     <hr>
-                    <a href="#" class="btn btn-dangerg w-100 mt-3">Subscribe Now</a>
+                    <a href="{{ route('subscriptions.checkout', $plan->id) }}" class="button button-sm button-pasific hover-ripple-out btn-sm">Subscribe Now</a>
                 </div>
             </div>
         </div>
