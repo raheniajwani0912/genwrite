@@ -9,6 +9,7 @@ use App\Models\Management;
 use App\Models\Post;
 use App\Models\Tag;
 use App\Models\User;
+use App\Observers\PostObserver;
 use App\Policies\CategoryPolicy;
 use App\Policies\ManagementPolicy;
 use App\Policies\PostPolicy;
@@ -32,7 +33,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Post::observe(PostsController::class);
+        Post::observe(PostObserver::class);
         Gate::policy(Post::class,PostPolicy::class);
         Gate::policy(Category::class,CategoryPolicy::class);
         Gate::policy(Tag::class,TagPolicy::class);
