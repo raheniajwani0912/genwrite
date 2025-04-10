@@ -46,13 +46,11 @@ class BlogsController extends Controller
         ]));
     }
 
-    public function trackViewCount(Post $post){
-        $cookieName  = 'blog_viewed_' .$post->id;
-
-        if(!Cookie::has($cookieName)){
+    private function trackViewCount(Post $post) {
+        $cookieName = 'blog_viewed_' . $post->id;
+        if(!Cookie::has($cookieName)) {
             $post->increment('view_count');
-
-            Cookie::queue($cookieName,true,60*24);
+            Cookie::queue($cookieName, true, 60*24);
         }
     }
 
