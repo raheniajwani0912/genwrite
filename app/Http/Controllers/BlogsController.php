@@ -17,10 +17,15 @@ class BlogsController extends Controller
         $tags = Tag::all();
 
         if($search){
-            $posts = Post::with('author')
-                ->where('title', 'like', "%{$search}%")
-                ->latest()
-                ->simplePaginate(9);
+            $posts = Post::with('author','category')
+                    ->where(function ($query) use ($search) {
+                        $query->where('title', 'like', "%{$search}%")
+                            ->orWhereHas('category', function ($q) use ($search) {
+                                $q->where('name', 'like', "%{$search}%");
+                            });
+                    })
+                    ->latest()
+                    ->simplePaginate(9);
         }else{
             $posts = Post::with('author')
                           ->latest()

@@ -1,11 +1,14 @@
 @extends('frontend.layouts.app')
 
 @section('main-content')
+    @if(request()->query('search'))
     <div class="row">
         <div class="col-md-12">
-            <h2>All Posts of Category: <strong>{{ $category->name }}</strong></h2>
+            <h3>Result For: <strong>{{ request()->query('search') }}</strong></h3>
         </div>
     </div>
+    @endif
+    
     <div class="row">
         @if($posts->count() === 0)
             <h4>No posts found!</h4>
