@@ -39,8 +39,7 @@ class CommentsController extends Controller
             return redirect()->back()->with('error', 'Your comment contains inappropriate content.');
         }
         Comment::create($request->validated());
-        return redirect()->route('frontend.home')
-                         ->with('success','Approval request has been sent');
+        return redirect()->back()->with('success', 'Approval request has been sent');
     }
 
     /**
